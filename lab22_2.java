@@ -66,13 +66,12 @@ public class lab22_2 {
         testError("2 3 + 4", "Арифметическая ошибка");
     }
 
-    // Вспомогательный метод для проверки правильных вычислений
+    //метод для проверки правильных вычислений
     private static boolean testExpression(String expression, double expected) {
         try {
             RPNCalculatorModel calc = new RPNCalculatorModel();
             double result = calc.evaluate(expression);
 
-            // Используем Math.abs для сравнения дробных чисел (из-за погрешности)
             if (Math.abs(result - expected) < 0.0001) {
                 System.out.println("Выполнено корректно '" + expression + "' = " + result);
                 return true;
@@ -86,7 +85,7 @@ public class lab22_2 {
         }
     }
 
-    // Вспомогательный метод для проверки ошибок
+    //метод для проверки ошибок
     private static void testError(String expression, String expectedErrorSubstring) {
         try {
             RPNCalculatorModel calc = new RPNCalculatorModel();
