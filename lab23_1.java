@@ -71,22 +71,43 @@ class ArrayQueue {
     private int size = 0;
     private int front = 0;
 
+    /* 
+     * Инвариант класса:
+     * 1. 0 <= size <= elements.length
+     * 2. 0 <= front < elements.length
+     * 3. Элементы хранятся в диапазоне от front до (front + size - 1) % elements.length
+     */
+
+    /**
+     * Предусловие: element != null
+     * Постусловие: size увеличивается на 1, элемент добавляется в конец очереди
+     */
     public void enqueue(Object element) {
         if (size == elements.length) expand();
         elements[(front + size) % elements.length] = element;
         size++;
     }
+
+    /**
+     * Предусловие: size > 0 (очередь не пуста)
+     * Постусловие: возвращается первый элемент, size уменьшается на 1, элемент удаляется из очереди
+     */
     public Object dequeue() {
         if (size == 0) throw new RuntimeException("Очередь пуста");
         Object el = elements[front];
+        elements[front] = null;
         front = (front + 1) % elements.length;
         size--;
         return el;
     }
-    private void expand() {
-        Object[] newElements = new Object[elements.length * 2];
-        for (int i = 0; i < size; i++) newElements[i] = elements[(front + i) % elements.length];
-        elements = newElements; front = 0;
+
+    /**
+     * Предусловие: size > 0 (очередь не пуста)
+     * Постусловие: возвращается первый элемент, состояние очереди не меняется
+     */
+    public Object element() {
+        if (size == 0) throw new RuntimeException("Очередь пуста");
+        return elements[front];
     }
 }
 
