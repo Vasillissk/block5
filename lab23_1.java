@@ -204,4 +204,34 @@ class ArrayQueue {
 }
 
 public class lab23_1 {
+    public static void main(String[] args) {
+        System.out.println("Тест на массиве (ArrayQueue)");
+        
+        ArrayQueue queue = new ArrayQueue();
+        System.out.println("Очередь пуста? " + queue.isEmpty());
+        System.out.println("Текущий размер: " + queue.size());
+
+        System.out.println("\nДобавляем элементы: 'A', 'B', 'C'");
+        queue.enqueue("A");
+        queue.enqueue("B");
+        queue.enqueue("C");
+        
+        System.out.println("Размер после добавления: " + queue.size());
+        System.out.println("Первый элемент (element): " + queue.element());
+
+        System.out.println("\nУдаляем первый элемент (dequeue): " + queue.dequeue());
+        System.out.println("Новый первый элемент: " + queue.element());
+        System.out.println("Размер после удаления: " + queue.size());
+
+        System.out.println("\nВызываем clear()...");
+        queue.clear();
+        System.out.println("Очередь пуста после очистки? " + queue.isEmpty());
+
+        System.out.println("\nПроверка защиты от дурака (извлечение из пустой очереди):");
+        try {
+            queue.dequeue();
+        } catch (RuntimeException e) {
+            System.out.println("Ожидаемая ошибка: " + e.getMessage());
+        }
+    }
 }
